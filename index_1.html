@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HireReady | Job readiness and recruitment</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2310243b'/%3E%3Cpath d='M17 33.5 27.5 44 47 22' fill='none' stroke='%235fd0d9' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--surface:#fff;--text:#10243b;--soft:#3d4f63;--line:#d3dce6;--teal:#0b6e78;--teal-d:#08545c;--nav:#10243b;--green:#1f6b3a;--amber:#8a5300;--red:#a12a2a;--note:#fff7e6;--note-b:#e0b25a;--on:#fff;color-scheme:light;
+--h:"Source Serif 4",Georgia,serif;--b:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1824;--surface:#14263a;--text:#e8eef5;--soft:#a9b9ca;--line:#2a4059;--teal:#4fc3cd;--teal-d:#7fd6de;--nav:#0a1420;--green:#6fd08f;--amber:#f0b45a;--red:#f08a8a;--note:#3a2d12;--note-b:#8a6a22;--on:#06222a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1824;--surface:#14263a;--text:#e8eef5;--soft:#a9b9ca;--line:#2a4059;--teal:#4fc3cd;--teal-d:#7fd6de;--nav:#0a1420;--green:#6fd08f;--amber:#f0b45a;--red:#f08a8a;--note:#3a2d12;--note-b:#8a6a22;--on:#06222a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--b);line-height:1.55;background:var(--bg);color:var(--text)}
+h1,h2{font-family:var(--h);font-weight:600;line-height:1.2;margin:0 0 .6rem}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{font:inherit;font-weight:600;padding:.6rem 1.1rem;border:2px solid var(--teal);border-radius:4px;background:var(--teal);color:var(--on);cursor:pointer}
+.btn:hover{background:var(--teal-d);border-color:var(--teal-d)}
+.btn.alt{background:transparent;color:var(--teal)}.btn.alt:hover{background:var(--teal);color:var(--on)}
+.btn.sm{padding:.25rem .7rem;font-size:.9rem}
+.btn.danger{background:transparent;color:var(--red);border-color:var(--red)}.btn.danger:hover{background:var(--red);color:#fff}
+input,select,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--soft);border-radius:4px;padding:.6rem .7rem;width:100%}
+label{display:block;font-weight:600;margin-bottom:.25rem}.f{margin-bottom:1rem}
+.hint{color:var(--soft);font-size:.92rem;margin:.25rem 0 0}
+.note{padding:.7rem 1rem;background:var(--note);border:1px solid var(--note-b);border-radius:4px;font-size:.95rem;margin-bottom:1rem}
+.msg{font-weight:600;margin-top:.8rem;color:var(--red)}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--h);font-size:1.35rem;font-weight:700}.brand svg{width:30px;height:30px}
+.auth{max-width:480px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:4px;padding:1.5rem}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.2rem}.tabs button{flex:1}
+.intro{margin:1.5rem 0}.intro h1{font-size:1.9rem}.intro p{color:var(--soft)}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--nav);color:#fff;padding:1.2rem 0;display:flex;flex-direction:column}
+.side .brand{color:#fff;padding:0 1.2rem 1.2rem}
+.side button.nav{display:block;width:100%;text-align:left;font:inherit;color:#c8d3df;background:none;border:0;border-left:4px solid transparent;padding:.7rem 1.2rem;cursor:pointer}
+.side button.nav[aria-current="page"]{color:#fff;background:#1b3652;border-left-color:#5fd0d9;font-weight:600}
+.who{margin-top:auto;padding:1rem 1.2rem 0;font-size:.9rem;color:#c8d3df}
+.out{color:#fff!important;border-color:#fff!important;margin-top:.5rem}
+.mobile-out{display:none;margin-left:auto}
+main{padding:1.5rem 2rem 3rem;min-width:0}main h1{font-size:1.8rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;margin-bottom:1.2rem}
+.panel>h2{font-size:1.15rem;margin:0;padding:.9rem 1.2rem;border-bottom:1px solid var(--line)}
+.pad{padding:1.2rem}.empty{padding:1.2rem;color:var(--soft);margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1.2rem;border-bottom:1px solid var(--line);flex-wrap:wrap}.row:last-child{border-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+.tag{padding:.1rem .55rem;font-size:.88rem;font-weight:600;border:1px solid currentColor;border-radius:4px;white-space:nowrap}
+.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+.bar{display:inline-block;width:110px;height:8px;background:var(--line);border-radius:2px;vertical-align:middle;margin-right:.5rem}.bar i{display:block;height:100%;background:var(--teal);border-radius:2px}
+.score{font-family:var(--h);font-size:2.4rem;font-weight:700}
+.check{display:flex;gap:.6rem;align-items:center;font-weight:400;margin:0;padding:.65rem 1.2rem;border-bottom:1px solid var(--line)}.check input{width:auto}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:.6rem}
+.side .brand{padding:0 .8rem 0 .4rem}.who{display:none}
+.side button.nav{width:auto;border-left:0;border-bottom:3px solid transparent;padding:.5rem .7rem}
+.side button.nav[aria-current="page"]{border-bottom-color:#5fd0d9}
+main{padding:1rem 1rem 2rem}.grid2{grid-template-columns:1fr}.mobile-out{display:block}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const KEY="hireready_jobs_demo_v1";
+const PREP=["Practise answers to common interview questions","Prepare two examples of work you have done","Research three employers you want to work for"];
+const LOGO='<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#10243b"/><path d="M17 33.5 27.5 44 47 22" fill="none" stroke="#5fd0d9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let db=load(),uid_=null,view="",tab="login",msg="";
+try{uid_=sessionStorage.getItem("hr_uid")}catch(e){}
+if(uid_&&!db.users.find(u=>u.id===uid_))uid_=null;
+const me=()=>db.users.find(u=>u.id===uid_);
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{users:[],jobs:[],apps:[]}}catch(e){return{users:[],jobs:[],apps:[]}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert("This browser would not let the page save data.")}}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=()=>Math.random().toString(36).slice(2,10);
+const sk=s=>String(s||"").split(",").map(x=>x.trim()).filter(Boolean);
+async function hash(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+
+function match(u,j){const have=sk(u.p.skills).map(x=>x.toLowerCase());if(!j.skills.length)return 0;
+  return Math.round(j.skills.filter(n=>have.includes(n.toLowerCase())).length/j.skills.length*100)}
+function ready(u){const p=u.p,items=[
+  ["Profile basics: headline, location and years of experience",!!(p.headline&&p.location&&p.years!=="")],
+  ["At least three skills listed",sk(p.skills).length>=3],
+  ["CV file named",!!p.cv],
+  ["At least one certificate or qualification listed",sk(p.certs).length>0]];
+  const done=items.filter(i=>i[1]).length+PREP.filter((t,i)=>p.prep[i]).length;
+  return{items,score:Math.round(done/(items.length+PREP.length)*100)}}
+
+function render(){document.getElementById("root").innerHTML=uid_?appHtml():authHtml()}
+function authHtml(){const reg=tab==="register";
+ return `<div class="auth"><div class="brand">${LOGO}HireReady</div>
+ <div class="intro"><h1>Get ready for work. Find qualified candidates.</h1>
+ <p>Job seekers build a readiness profile and apply to jobs. Companies post jobs and see applicants ranked by how well their skills match.</p></div>
+ <div class="card"><div class="tabs"><button class="btn ${reg?"alt":""}" data-a="tab" data-v="login">Log in</button><button class="btn ${reg?"":"alt"}" data-a="tab" data-v="register">Create account</button></div>
+ <p class="note">Demo version: accounts, jobs and applications are stored only in this browser, so you can try both a job seeker and a company account here. Nothing is sent to a server.</p>
+ <form data-f="${reg?"register":"login"}">
+ ${reg?`<div class="f"><label for="role">I am a</label><select id="role"><option value="seeker">Job seeker</option><option value="company">Company hiring staff</option></select></div>
+ <div class="f"><label for="nm">Full name or company name</label><input id="nm" required></div>`:""}
+ <div class="f"><label for="em">Email</label><input id="em" type="email" required></div>
+ <div class="f"><label for="pw">Password</label><input id="pw" type="password" minlength="8" required></div>
+ <button class="btn" type="submit">${reg?"Create account":"Log in"}</button><p class="msg" role="alert">${esc(msg)}</p></form></div></div>`}
+function appHtml(){const u=me(),s=u.role==="seeker";
+ const nav=s?[["ready","My readiness"],["jobs","Find jobs"],["apps","My applications"]]:[["jobs","My jobs"],["cands","Applicants"]];
+ if(!nav.some(n=>n[0]===view))view=nav[0][0];
+ return `<div class="app"><aside class="side"><div class="brand">${LOGO}HireReady</div>
+ <nav aria-label="Main">${nav.map(([k,l])=>`<button class="nav" data-a="view" data-v="${k}" ${view===k?'aria-current="page"':""}>${l}</button>`).join("")}</nav>
+ <button class="btn alt sm out mobile-out" data-a="logout">Log out</button>
+ <div class="who">${esc(u.name)}<br>${s?"Job seeker":"Company"}<br><button class="btn alt sm out" data-a="logout">Log out</button></div></aside>
+ <main>${{ready:readyView,jobs:s?findJobs:myJobs,apps:appsView,cands:candsView}[view]()}</main></div>`}
+
+/* Job seeker */
+function readyView(){const u=me(),p=u.p,r=ready(u);
+ return `<h1>My readiness</h1>
+ <div class="panel"><div class="row"><span><span class="score">${r.score}%</span><br>ready for applications</span><span class="bar" style="width:180px"><i style="width:${r.score}%"></i></span></div></div>
+ <div class="panel"><h2>Readiness checklist</h2>
+ ${r.items.map(i=>`<div class="row"><span>${i[0]}</span><span class="tag ${i[1]?"ok":"warn"}">${i[1]?"Done":"To do"}</span></div>`).join("")}
+ ${PREP.map((t,i)=>`<label class="check"><input type="checkbox" data-a="prep" data-v="${i}" ${p.prep[i]?"checked":""}>${t}</label>`).join("")}</div>
+ <div class="panel"><h2>My profile</h2><form class="pad" data-f="profile"><div class="grid2">
+ <div class="f"><label for="hd">Headline</label><input id="hd" value="${esc(p.headline)}" placeholder="For example: Junior accountant"></div>
+ <div class="f"><label for="lo">Location</label><input id="lo" value="${esc(p.location)}"></div>
+ <div class="f"><label for="yr">Years of experience</label><input id="yr" type="number" min="0" max="60" value="${esc(p.years)}"></div>
+ <div class="f"><label for="cv">CV file name</label><input id="cv" value="${esc(p.cv)}" placeholder="For example: my-cv.pdf"><p class="hint">This demo records the name only. File upload needs the storage stage.</p></div></div>
+ <div class="f"><label for="sk">Skills, separated by commas</label><input id="sk" value="${esc(p.skills)}" placeholder="Excel, Customer service, Bookkeeping"></div>
+ <div class="f"><label for="ce">Certificates and qualifications, separated by commas</label><input id="ce" value="${esc(p.certs)}"></div>
+ <button class="btn" type="submit">Save profile</button></form></div>`}
+function findJobs(){const u=me();
+ const L=db.jobs.map(j=>({j,m:match(u,j)})).sort((a,b)=>b.m-a.m);
+ return `<h1>Find jobs</h1>${L.length?"":'<p class="empty">No jobs have been posted yet. Create a company account in this browser and post one.</p>'}
+ <div class="panel">${L.map(({j,m})=>{const ap=db.apps.some(a=>a.jobId===j.id&&a.seekerId===u.id);const co=db.users.find(x=>x.id===j.companyId);
+ return `<div class="row"><span><b>${esc(j.title)}</b>, ${esc(co?co.name:"Company")}<br>${esc(j.location)}<br><small>Skills wanted: ${esc(j.skills.join(", ")||"not listed")}</small><br>${esc(j.desc)}</span>
+ <span class="actions"><span class="tag ${m>=60?"ok":"warn"}">${m}% skills match</span>${ap?'<span class="tag ok">Applied</span>':`<button class="btn sm" data-a="apply" data-v="${j.id}">Apply</button>`}</span></div>`}).join("")}</div>`}
+function appsView(){const u=me(),L=db.apps.filter(a=>a.seekerId===u.id);
+ return `<h1>My applications</h1><div class="panel">${L.map(a=>{const j=db.jobs.find(x=>x.id===a.jobId);if(!j)return"";
+ return `<div class="row"><span><b>${esc(j.title)}</b><br>${esc(j.location)}</span><span class="tag ${a.status==="Shortlisted"?"ok":a.status==="Declined"?"bad":"warn"}">${a.status}</span></div>`}).join("")||'<p class="empty">You have not applied to any jobs yet.</p>'}</div>`}
+
+/* Company */
+function myJobs(){const u=me(),L=db.jobs.filter(j=>j.companyId===u.id);
+ return `<h1>My jobs</h1><div class="panel"><h2>Post a job</h2><form class="pad" data-f="job"><div class="grid2">
+ <div class="f"><label for="jt">Job title</label><input id="jt" required></div>
+ <div class="f"><label for="jl">Location</label><input id="jl" required></div></div>
+ <div class="f"><label for="js">Skills required, separated by commas</label><input id="js" required placeholder="Excel, Bookkeeping, Communication"></div>
+ <div class="f"><label for="jd">Short description</label><textarea id="jd" rows="3" required></textarea></div>
+ <button class="btn" type="submit">Post job</button></form></div>
+ <div class="panel"><h2>Posted jobs (${L.length})</h2>${L.map(j=>`<div class="row"><span><b>${esc(j.title)}</b>, ${esc(j.location)}<br><small>${db.apps.filter(a=>a.jobId===j.id).length} applicant(s)</small></span>
+ <button class="btn danger sm" data-a="deljob" data-v="${j.id}">Remove</button></div>`).join("")||'<p class="empty">You have not posted any jobs yet.</p>'}</div>`}
+function candsView(){const u=me(),L=db.jobs.filter(j=>j.companyId===u.id);
+ return `<h1>Applicants</h1>${L.map(j=>{const A=db.apps.filter(a=>a.jobId===j.id).map(a=>({a,s:db.users.find(x=>x.id===a.seekerId)})).filter(x=>x.s)
+ .map(x=>({...x,m:match(x.s,j),r:ready(x.s).score})).sort((x,y)=>y.m-x.m||y.r-x.r);
+ return `<div class="panel"><h2>${esc(j.title)}</h2>${A.map(({a,s,m,r})=>`<div class="row"><span><b>${esc(s.name)}</b>, ${esc(s.p.headline||"No headline")}<br>${esc(s.p.location||"")}${s.p.years!==""?", "+esc(s.p.years)+" years experience":""}<br><small>Skills: ${esc(s.p.skills||"none listed")}</small></span>
+ <span class="actions"><span class="tag ${m>=60?"ok":"warn"}">${m}% match</span><span class="tag ${r>=70?"ok":"warn"}">${r}% ready</span><span class="tag">${a.status}</span>
+ <button class="btn sm" data-a="status" data-v="${a.id}:Shortlisted">Shortlist</button><button class="btn danger sm" data-a="status" data-v="${a.id}:Declined">Decline</button></span></div>`).join("")||'<p class="empty">No applicants yet.</p>'}</div>`}).join("")||'<p class="empty">Post a job first.</p>'}`}
+
+/* Events */
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-a]");if(!b||b.type==="checkbox")return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==="tab"){tab=v;msg=""}
+ if(a==="view")view=v;
+ if(a==="logout"){uid_=null;view="";try{sessionStorage.removeItem("hr_uid")}catch(e){}}
+ if(a==="apply"){db.apps.push({id:id(),jobId:v,seekerId:uid_,status:"Applied"});save()}
+ if(a==="deljob"&&confirm("Remove this job and its applications?")){db.jobs=db.jobs.filter(j=>j.id!==v);db.apps=db.apps.filter(x=>x.jobId!==v);save()}
+ if(a==="status"){const[i,s]=v.split(":");db.apps.find(x=>x.id===i).status=s;save()}
+ render()});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset.a==="prep"){me().p.prep[t.dataset.v]=t.checked;save();render()}});
+document.addEventListener("submit",async ev=>{ev.preventDefault();const f=ev.target,k=f.dataset.f,g=i=>(f.querySelector("#"+i)||{value:""}).value.trim();
+ if(k==="register"||k==="login"){const email=g("em").toLowerCase(),h=await hash(email+g("pw"));
+  if(k==="register"){if(db.users.some(u=>u.email===email)){msg="An account with this email already exists in this browser. Log in instead.";return render()}
+   const u={id:id(),role:g("role"),name:g("nm"),email,hash:h,p:{headline:"",location:"",years:"",skills:"",cv:"",certs:"",prep:{}}};db.users.push(u);save();uid_=u.id;view=""}
+  else{const u=db.users.find(u=>u.email===email&&u.hash===h);if(!u){msg="Email or password is incorrect.";return render()}uid_=u.id;view=""}
+  msg="";try{sessionStorage.setItem("hr_uid",uid_)}catch(e){}}
+ if(k==="profile"){Object.assign(me().p,{headline:g("hd"),location:g("lo"),years:g("yr"),cv:g("cv"),skills:g("sk"),certs:g("ce")});save()}
+ if(k==="job"){db.jobs.push({id:id(),companyId:uid_,title:g("jt"),location:g("jl"),skills:sk(g("js")),desc:g("jd")});save()}
+ render()});
+render();
+</script>
+</body>
+</html>
